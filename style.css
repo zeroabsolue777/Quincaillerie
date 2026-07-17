@@ -1,0 +1,361 @@
+/* Variables de couleurs */
+:root {
+    --primary-color: #f39c12;     /* Orange chaleureux/industriel */
+    --dark-bg: #1e272e;          /* Fond sombre moderne */
+    --card-bg: #2f3640;          /* Fond de la carte d'accueil */
+    --text-light: #f5f6fa;       /* Texte clair */
+    --text-muted: #dcdde1;       /* Texte secondaire */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Fond de la page entière */
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Conteneur principal centré */
+.welcome-container {
+    padding: 20px;
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+}
+
+/* Carte de bienvenue */
+.welcome-card {
+    background-color: var(--card-bg);
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-top: 5px solid var(--primary-color);
+    transition: transform 0.3s ease;
+}
+
+/* Icône d'outils animée */
+.icon-box {
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    animation: bounce 2s infinite ease-in-out;
+}
+
+/* Titres et textes */
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.description {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Bouton d'entrée */
+.btn-primary {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 14px 35px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: #e67e22;
+    transform: translateY(-3px);
+}
+
+/* Animation de l'icône */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* --- NOUVEAUX STYLES POUR LA SECTION PRÉSENTATION --- */
+
+/* Permet un défilement fluide lors du clic sur le bouton */
+html {
+    scroll-behavior: smooth;
+}
+
+/* On modifie le body pour permettre le défilement (on retire overflow: hidden) */
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; /* Aligne les sections verticalement */
+    overflow-y: auto; /* Permet de scroller vers le bas */
+}
+
+/* Ajustement de la section bienvenue pour qu'elle prenne toute la hauteur de l'écran */
+.welcome-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}
+
+/* Style de la section de présentation */
+.presentation-section {
+    background-color: var(--dark-bg);
+    padding: 80px 20px;
+    width: 100%;
+}
+
+.presentation-section .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.presentation-section h2 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    color: var(--text-light);
+}
+
+/* Petite barre décorative orange sous le titre */
+.presentation-section h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary-color);
+    margin: 15px auto 0 auto;
+    border-radius: 2px;
+}
+
+.intro-text {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+}
+
+/* Grille des 3 points forts */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* Cartes des points forts */
+.feature-card {
+    background-color: var(--card-bg);
+    padding: 40px 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: var(--text-light);
+}
+
+.feature-card p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* --- STYLE DE LA BARRE DE NAVIGATION --- */
+.main-header {
+    background-color: var(--card-bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.main-header .logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--text-light);
+}
+
+.main-header nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.main-header nav a:hover, 
+.main-header nav a.active {
+    color: var(--primary-color);
+}
+
+.btn-service {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.btn-service:hover {
+    background-color: var(--primary-color);
+    color: var(--dark-bg);
+}
+
+/* --- STYLE DE LA PAGE PRODUITS / CATALOGUE --- */
+.product-page {
+    padding: 60px 20px;
+    background-color: var(--dark-bg);
+}
+
+.product-page .container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.back-to-shop {
+    display: inline-block;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 30px;
+    transition: transform 0.2s;
+}
+
+.back-to-shop:hover {
+    transform: translateX(-5px);
+}
+
+/* Grille des fiches produits */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Fiche Produit individuelle */
+.product-card {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Badge (ex: Haute Résistance, Structure) */
+.product-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--primary-color);
+    color: var(--dark-bg);
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+
+/* Icônes de remplacement à la place des images pour l'instant */
+.product-placeholder-icon {
+    font-size: 3rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    align-self: flex-start;
+}
+
+.product-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: var(--text-light);
+}
+
+.product-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+/* Caractéristiques techniques */
+.product-specs {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 15px;
+}
+
+.product-specs li {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.product-specs li strong {
+    color: var(--text-light);
+}
+
+/* Bouton commander/appeler */
+.btn-order {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    text-align: center;
+    padding: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-order:hover {
+    background-color: #e67e22;
+}
